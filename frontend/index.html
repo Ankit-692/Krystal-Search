@@ -1,17 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8"/>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>Krystal-Search</title>
+  <meta charset="UTF-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Krystal-Search</title>
 </head>
+
 <body>
-    <div id="app">
-      <div class="search-wrapper">
-            <input type="text" id="search" placeholder="Type to search..." autofocus autocomplete="off">
+  <div id="app">
+    <div class="search-wrapper">
+      <input type="text" id="search" placeholder="Search apps..." autofocus autocomplete="off"
+        spellcheck="false">
+      <div class="mode-hints">
+        <button type="button" class="mode-hint" data-prefix="f: "><span>f:</span> files</button>
+        <span class="mode-sep">·</span>
+        <button type="button" class="mode-hint" data-prefix="t: "><span>t:</span> commands</button>
       </div>
-      <div id="results"></div>
     </div>
-<script src="./src/main.js" type="module"></script>
+    <div class="results-shell" id="results-shell">
+      <div class="results-shell-inner">
+        <div id="results"></div>
+        <div class="hint-bar">esc to close</div>
+      </div>
+    </div>
+  </div>
+  <script src="./src/main.js" type="module"></script>
 </body>
+
 </html>

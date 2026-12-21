@@ -110,10 +110,6 @@ func (a *App) startup(ctx context.Context) {
 		ws.Start()
 		a.watcher = ws
 	}
-
-	runtime.EventsOn(a.ctx, "wails:window-blur", func(optionalData ...interface{}) {
-		runtime.WindowHide(a.ctx)
-	})
 }
 
 func (a *App) shutdown(ctx context.Context) {
@@ -151,9 +147,8 @@ func (a *App) showWindow() {
 	runtime.WindowShow(a.ctx)
 
 	go func() {
-		time.Sleep(150 * time.Millisecond)
-		_ = exec.Command("wmctrl", "-a", "Krystal-Search").Run()
 		time.Sleep(50 * time.Millisecond)
+		_ = exec.Command("wmctrl", "-a", "Krystal-Search").Run()
 		runtime.EventsEmit(a.ctx, "focus-search")
 	}()
 }

@@ -20,7 +20,7 @@ import (
 )
 
 func Search(data []models.SearchResult, query string) []models.SearchResult {
-	var filtered []models.SearchResult
+	filtered := make([]models.SearchResult, 0)
 	for _, app := range data {
 		if strings.Contains(strings.ToLower(app.Title), query) {
 			filtered = append(filtered, app)
@@ -45,10 +45,10 @@ func FileSearch(query string) []models.FileEntry {
 	cmd := exec.CommandContext(ctx, bin, args...)
 	out, err := cmd.Output()
 	if err != nil {
-		return nil
+		return []models.FileEntry{}
 	}
 
-	var results []models.FileEntry
+	results := make([]models.FileEntry, 0)
 	scanner := bufio.NewScanner(strings.NewReader(string(out)))
 	for scanner.Scan() {
 		path := scanner.Text()
