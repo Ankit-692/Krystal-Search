@@ -6,15 +6,16 @@ Krystal-Search is a lightning-fast, lightweight desktop utility application buil
 
 ## Features
 
-* **Application Launcher:** Start typing the name of any installed app and hit `Enter` or just `click` any results to open it immediately.
-* **File & Folder Search:** Prefix your query with `f:` (e.g., `f:Documents`) to bypass apps and search your system storage directly.
-* **Inline Terminal Execution:** Prefix your query with `t:` (e.g., `t:mkdir Projects`) to instantly run terminal commands inside the app context.
+* **Application Launcher:** Start typing the name of any installed app and hit `Enter` or click a result to open it immediately.
+* **File & Folder Search:** Prefix your query with `f:` (e.g., `f:Documents`) or click the `f: files` hint to search your system storage directly.
+* **Inline Terminal Execution:** Prefix your query with `t:` (e.g., `t:mkdir Projects`) or click the `t: commands` hint to run terminal commands inside the app.
 
 ## How It Works
 
-* **Instant Access:** Press your custom shortcut (e.g., `Alt + Space` or `Clt + Alt + Space` etc.) anytime to bring Krystal-Search to the front. 
+* **Compact & Smooth:** Starts as a sleek floating search bar and expands smoothly as results appear.
+* **Instant Access:** Press your custom shortcut (e.g., `Alt + Space` or `Ctrl + Alt + Space`) anytime to bring Krystal-Search to the front.
 *(Note: You need to manually configure this—see [Step 2: Set Global Shortcut](#step-2-set-global-shortcut) below).*
-* **Smart Auto-Hide:** The application window automatically hides itself if you press `Escape` or click anywhere outside the app window.
+* **Smart Auto-Hide:** Press `Escape` or click anywhere outside the search bar to hide it.
 
 ---
 
@@ -37,17 +38,30 @@ Krystal-Search is a lightning-fast, lightweight desktop utility application buil
 
 ---
 
-## Installation (Ubuntu / Debian-based)
+## Installation
 
-Getting started is simple. Download the pre-packaged binary directly from our repository releases.
+Download the latest package for your distro (`x86_64`) from the **[Releases](https://github.com/Ankit-692/Krystal-Search/releases)** page.
 
 ### Step 1: Install the Package
-Head over to the **[Releases](https://github.com/Ankit-692/Krystal-Search/releases)** page, download the latest `.deb` package, and install it using `apt` to handle all dependencies automatically:
 
+**Ubuntu / Debian-based (`.deb`):**
 ```bash
 sudo apt update
 sudo apt install ./Krystal-Search_0.1.0_amd64.deb
 ```
+
+**Fedora / RHEL / Rocky / Alma (`.rpm`):**
+```bash
+sudo dnf install ./Krystal-Search-0.1.0-1.x86_64.rpm
+```
+*(On RHEL / Rocky / Alma, enable EPEL if `wmctrl` isn't available in default repos.)*
+
+**openSUSE (`.rpm`):**
+```bash
+sudo zypper install ./Krystal-Search-0.1.0-1.x86_64.rpm
+```
+
+> `plocate` is included as a recommended dependency (installed automatically by default) for `f:` file search. Without it, app search still works while file search returns no results.
 ## Step 2: Set Global Shortcut
 Since Krystal-Search launches from anywhere, bind it to a keyboard shortcut (like `Alt + Space`):
 
@@ -61,17 +75,23 @@ Since Krystal-Search launches from anywhere, bind it to a keyboard shortcut (lik
 
 ---
 
-## Compatibility & Wayland Warning
+## Compatibility
 
-* **Supported:** Ubuntu and Ubuntu-based distros (Linux Mint, Pop!_OS) running **X11 / Xorg**.
-* **Tech Stack:** Go, Wails, JS, and `wmctrl` (for window management).
+* **Supported:** `x86_64` Linux distros with `glibc 2.34+` (Ubuntu 22.04+, Debian 12+, Fedora 35+, RHEL/Rocky/Alma 9+, openSUSE Leap 15.6+/Tumbleweed) on **X11** and **Wayland (via XWayland)**.
+* **Wayland Note:** When XWayland is available, Krystal-Search runs itself with `GDK_BACKEND=x11` so centering, always-on-top, and `wmctrl` work; launched apps still run natively on Wayland. Override with `GDK_BACKEND=wayland Krystal-Search` if needed (pure Wayland without XWayland doesn't support client-side centering or `wmctrl`, and fractional scaling may look slightly softer under XWayland).
+* **Tech Stack:** Go, Wails, JS, `wmctrl`, and `plocate`.
 
-### Running Wayland? 
-Because this app relies on `wmctrl` (an X11 utility), **it will likely break on Wayland**. 
+---
 
-If you are on Wayland and want to help test, please install it and **[Open an Issue](https://github.com/Ankit-692/Krystal-Search/issues)** with what breaks so we can plan future native Wayland support!
+## Building from Source
+
+```bash
+wails build -tags webkit2_41
+nfpm package --config nfpm.yaml --packager deb --target .
+nfpm package --config nfpm.yaml --packager rpm --target .
+```
 
 ---
 
 ## 📄 License
-MIT License. See [LICENSE](LICENSE) for details.
+MIT License.

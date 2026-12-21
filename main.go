@@ -2,6 +2,11 @@ package main
 
 import (
 	"embed"
+	"os"
+	"runtime"
+	"strings"
+
+	"changeme/internal/services"
 
 	"github.com/wailsapp/wails/v2"
 	"github.com/wailsapp/wails/v2/pkg/options"
@@ -13,6 +18,18 @@ import (
 var assets embed.FS
 
 func main() {
+	// Wayland forbids client-side window positioning (making WindowCenter a no-op
+	// and leaving frameless windows at the top-left on compositors like Mutter),
+	// and prevents AlwaysOnTop and wmctrl from working. Use XWayland when available.
+	if runtime.GOOS == "linux" &&
+		(strings.EqualFold(os.Getenv("XDG_SESSION_TYPE"), "wayland") || os.Getenv("WAYLAND_DISPLAY") != "") &&
+		os.Getenv("GDK_BACKEND") == "" &&
+		os.Getenv("DISPLAY") != "" {
+		if err := os.Setenv("GDK_BACKEND", "x11"); err == nil {
+			services.StripGDKBackendForChildren = true
+		}
+	}
+
 	// Create an instance of the app structure
 	app := NewApp(assets)
 

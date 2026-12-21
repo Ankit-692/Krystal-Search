@@ -1,7 +1,7 @@
 name: "Krystal-Search"
 arch: "amd64"
 platform: "linux"
-version: "0.1.0"
+version: "0.2.0"
 section: "default"
 priority: "extra"
 maintainer: "Ankit Bharti"
@@ -9,15 +9,35 @@ description: "Wails Utility Application"
 homepage: "https://github.com/Ankit-692/Krystal-Search"
 license: "MIT"
 
-depends:
-  - libgtk-3-0
-  - libwebkit2gtk-4.1-0
-  - wmctrl
+depends: []
+
+recommends:
+  - plocate
+
+overrides:
+  deb:
+    depends:
+      - libgtk-3-0
+      - libwebkit2gtk-4.1-0
+      - wmctrl
+  rpm:
+    depends:
+      # Use sonames so the RPM resolves across Fedora/RHEL (gtk3, webkit2gtk4.1)
+      # and openSUSE (libgtk-3-0, libwebkit2gtk-4_1-0).
+      - libgtk-3.so.0()(64bit)
+      - libwebkit2gtk-4.1.so.0()(64bit)
+      - wmctrl
 
 contents:
   - src: ./build/bin/Krystal-Search
     dst: /usr/bin/Krystal-Search
+    file_info:
+      mode: 0755
   - src: ./build/linux/Krystal-Search.desktop
     dst: /usr/share/applications/Krystal-Search.desktop
+    file_info:
+      mode: 0644
   - src: ./build/appicon.png
     dst: /usr/share/icons/hicolor/256x256/apps/Krystal-Search-Icon.png
+    file_info:
+      mode: 0644
